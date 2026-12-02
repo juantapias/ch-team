@@ -1,0 +1,248 @@
+---
+/**
+ * Cortina "sitio en desarrollo". Se muestra en lugar del sitio cuando
+ * DEV_CURTAIN=true (ver astro.config.mjs y .env.example).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const logo = (name: string) =>
+  fs.readFileSync(path.join(process.cwd(), 'public/assets/brand', `${name}.svg`), 'utf8');
+
+const isologo = logo('isologo');
+const logotype = logo('logotype-solo');
+const monogram = logo('monogram');
+
+const tape = Array.from({ length: 2 }, () => [
+  'Sitio en desarrollo',
+  'Pretemporada 2026',
+  'Volvemos pronto',
+  'Marcas para los que compiten en serio',
+]).flat();
+---
+
+<div class="curtain" role="main">
+  <svg class="curtain__field" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="40" y="40" width="920" height="520" />
+      <line x1="500" y1="40" x2="500" y2="560" />
+      <circle cx="500" cy="300" r="70" />
+      <circle cx="500" cy="300" r="6" fill="currentColor" />
+      <rect x="40" y="190" width="150" height="220" />
+      <rect x="810" y="190" width="150" height="220" />
+      <path d="M190 230a70 70 0 0 1 0 140M810 230a70 70 0 0 0 0 140" />
+      <path d="M40 70h60a230 230 0 0 1 0 460H40M960 70h-60a230 230 0 0 0 0 460h60" />
+    </g>
+  </svg>
+
+  <header class="curtain__top">
+    <span class="curtain__brand" aria-label="CH Team">
+      <span class="curtain__mono" data-fit set:html={monogram} />
+      <span class="curtain__type" data-fit set:html={logotype} />
+    </span>
+    <p class="mono curtain__status"><span class="dot"></span>En desarrollo</p>
+  </header>
+
+  <div class="curtain__body">
+    <p class="mono kicker">Sitio en desarrollo · Temporada 2026</p>
+    <h1 class="curtain__title" aria-label="Estamos en pretemporada.">
+      <span class="line"><span>Estamos en</span></span>
+      <span class="line line--red"><span>pretemporada.</span></span>
+    </h1>
+    <p class="curtain__lead">
+      Estamos armando la nueva casa de CH Team: marcas, reportajes y matchday para los que compiten en serio.
+      Mientras tanto, la cancha está en Instagram.
+    </p>
+    <div class="curtain__ctas">
+      <a class="btn btn--red" href="https://ig.me/m/somoschteam" target="_blank" rel="noopener">Mandanos un DM</a>
+      <a class="btn btn--ghost" href="https://www.instagram.com/somoschteam/" target="_blank" rel="noopener">@somoschteam</a>
+    </div>
+  </div>
+
+  <div class="curtain__shield" data-fit set:html={isologo} />
+
+  <span class="curtain__ghost" aria-hidden="true">Pronto</span>
+
+  <div class="curtain__tape mono" aria-hidden="true">
+    <div class="curtain__track">
+      {tape.map((t) => <span>{t}</span>)}
+    </div>
+  </div>
+
+  <footer class="curtain__base mono">
+    <span>© 2026 CH Team · Deporte &amp; Creatividad</span>
+    <span>Volvemos pronto</span>
+  </footer>
+</div>
+
+<script is:inline>
+  // Recorta el viewBox al contenido real del SVG (los logos traen aire del PDF).
+  document.querySelectorAll('.curtain [data-fit] svg').forEach((svg) => {
+    try {
+      const b = svg.getBBox();
+      if (b.width > 0) svg.setAttribute('viewBox', `${b.x - 1} ${b.y - 1} ${b.width + 2} ${b.height + 2}`);
+    } catch { /* noop */ }
+  });
+</script>
+
+<style>
+  .curtain {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    background:
+      radial-gradient(120% 90% at 80% 40%, var(--green-l) 0%, var(--green) 45%, var(--green-d) 100%);
+    color: var(--cream);
+    isolation: isolate;
+  }
+
+  /* Cancha de fondo */
+  .curtain__field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--cream);
+    opacity: 0.07;
+    z-index: -1;
+  }
+
+  /* Palabra fantasma */
+  .curtain__ghost {
+    position: absolute;
+    right: -2vw;
+    bottom: 9vh;
+    z-index: -1;
+    font-family: var(--f-italic);
+    font-size: clamp(120px, 24vw, 380px);
+    line-height: 0.8;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(248, 247, 243, 0.12);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Top bar */
+  .curtain__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px var(--gutter);
+  }
+  .curtain__brand { display: flex; align-items: center; gap: 12px; }
+  .curtain__mono { width: 34px; --logo-a: var(--cream); --logo-b: var(--green); }
+  .curtain__type { width: 92px; --logo-a: var(--cream); --logo-b: var(--green); }
+  .curtain__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    box-shadow: inset 0 0 0 1.5px var(--line-light);
+    color: var(--cream);
+  }
+
+  /* Contenido */
+  .curtain__body {
+    align-self: center;
+    padding: 24px var(--gutter) 40px;
+    max-width: min(1150px, 72vw);
+  }
+  .curtain__title {
+    font-size: clamp(44px, min(8.4vw, 15vh), 150px);
+    margin-bottom: 24px;
+  }
+  .curtain__title .line { display: block; overflow: hidden; padding: 0 0.08em 0.04em 0; }
+  .curtain__title .line > span { display: inline-block; animation: rise 1.1s var(--ease-out) both; }
+  .curtain__title .line:nth-child(2) > span { animation-delay: 0.08s; }
+  .curtain__title .line:nth-child(3) > span { animation-delay: 0.16s; }
+  .curtain__title .line--red { color: var(--red); }
+  .curtain__lead {
+    max-width: 520px;
+    color: rgba(248, 247, 243, 0.78);
+    margin-bottom: 32px;
+    animation: fade 0.9s 0.4s var(--ease-out) both;
+  }
+  .curtain__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    animation: fade 0.9s 0.5s var(--ease-out) both;
+  }
+
+  /* Escudo */
+  .curtain__shield {
+    position: absolute;
+    right: var(--gutter);
+    top: 50%;
+    width: clamp(150px, 19vw, 300px);
+    transform: translateY(-58%);
+    --logo-a: var(--cream);
+    --logo-b: var(--green);
+    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.35));
+    animation: shield 1.2s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  /* Cinta de obra */
+  .curtain__tape {
+    position: relative;
+    background: var(--red);
+    color: var(--cream);
+    padding: 14px 0;
+    transform: rotate(-1.5deg) scale(1.03);
+    margin-bottom: 26px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  }
+  .curtain__track {
+    display: flex;
+    width: max-content;
+    animation: tape 32s linear infinite;
+  }
+  .curtain__track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    padding-right: 28px;
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .curtain__track span::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: var(--cream);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  .curtain__base {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 var(--gutter) 24px;
+    color: rgba(248, 247, 243, 0.55);
+  }
+
+  @keyframes rise { from { transform: translateY(110%); } }
+  @keyframes fade { from { opacity: 0; transform: translateY(24px); } }
+  @keyframes shield { from { opacity: 0; transform: translateY(-58%) scale(0.5) rotate(12deg); } }
+  @keyframes tape { to { transform: translateX(-50%); } }
+
+  @media (max-width: 900px) {
+    .curtain__shield { top: 96px; transform: none; width: 110px; opacity: 0.9; animation-name: fade; }
+    .curtain__body { padding-top: 140px; max-width: none; }
+    .curtain__type { display: none; }
+    .curtain__base { flex-direction: column; gap: 6px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .curtain__title .line > span,
+    .curtain__lead,
+    .curtain__ctas,
+    .curtain__shield,
+    .curtain__track { animation: none; }
+  }
+</style>
