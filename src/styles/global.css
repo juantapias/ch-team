@@ -1,0 +1,26 @@
+/* Tailwind v4 sin preflight: el reset lo pone base.css para que el diseño
+   quede idéntico al demo. Las utilidades quedan en una capa, así que el CSS
+   del diseño (sin capa) siempre tiene prioridad. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./base.css";
+@import "./ch.css";
+
+/* Paleta del manual de marca como utilidades: bg-ch-red, text-ch-cream, etc. */
+@theme {
+  --color-ch-green: #1F4551;
+  --color-ch-green-d: #17363f;
+  --color-ch-green-l: #2a5a69;
+  --color-ch-red: #E8491D;
+  --color-ch-red-d: #c73a12;
+  --color-ch-black: #252525;
+  --color-ch-black-d: #1b1b1b;
+  --color-ch-cream: #F8F7F3;
+  --color-ch-cream-d: #e9e6dc;
+
+  --font-display: 'CH Display', 'Arial Black', sans-serif;
+  --font-italic: 'CH Display Italic', 'CH Display', 'Arial Black', sans-serif;
+  --font-body: 'Author', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
