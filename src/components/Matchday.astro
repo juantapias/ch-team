@@ -1,0 +1,76 @@
+<!-- ============ Matchday Studio ============ -->
+<section class="studio" id="matchday">
+  <header class="sec-head">
+    <p class="mono kicker">Probalo · Plantilla de redes</p>
+    <h2>Armá tu matchday.</h2>
+    <p class="sec-head__lead">Así se ve una pieza CH para tu club. Cambiá los datos, el formato y la versión cromática.</p>
+  </header>
+
+  <div class="studio__layout">
+    <form class="studio__form" id="studioForm" autocomplete="off">
+      <div class="tabs mono" role="tablist" aria-label="Tipo de pieza">
+        <button type="button" role="tab" aria-selected="true" data-type="matchday">Matchday</button>
+        <button type="button" role="tab" aria-selected="false" data-type="resultado">Resultado</button>
+        <button type="button" role="tab" aria-selected="false" data-type="fichaje">Fichaje</button>
+      </div>
+
+      <div class="sport-toggle mono" role="radiogroup" aria-label="Deporte">
+        <button type="button" role="radio" aria-checked="true" data-sport="futbol">⚽ Fútbol</button>
+        <button type="button" role="radio" aria-checked="false" data-sport="basquet">🏀 Básquet</button>
+      </div>
+
+      <div class="fields">
+        <label data-for="matchday resultado"><span class="mono">Local</span><input name="home" value="CH Team" maxlength="16" /></label>
+        <label data-for="matchday resultado"><span class="mono">Visitante</span><input name="away" value="Barrio Norte" maxlength="16" /></label>
+        <label data-for="matchday"><span class="mono">Fecha</span><input name="date" value="Sáb 22 Nov" maxlength="14" /></label>
+        <label data-for="matchday"><span class="mono">Hora</span><input name="time" value="20:30" maxlength="6" /></label>
+        <label data-for="resultado" class="half"><span class="mono">Goles local</span><input name="sh" type="number" min="0" max="199" value="3" /></label>
+        <label data-for="resultado" class="half"><span class="mono">Goles visitante</span><input name="sa" type="number" min="0" max="199" value="1" /></label>
+        <label data-for="fichaje"><span class="mono">Jugador/a</span><input name="player" value="Valentina Ruiz" maxlength="22" /></label>
+        <label data-for="fichaje" class="half"><span class="mono">Dorsal</span><input name="dorsal" type="number" min="0" max="99" value="10" /></label>
+        <label data-for="fichaje" class="half"><span class="mono">Posición</span><input name="pos" value="Enganche" maxlength="14" /></label>
+      </div>
+
+      <div class="swatches" role="radiogroup" aria-label="Versión cromática">
+        <button type="button" role="radio" aria-checked="true" data-variant="petroleo" style="--a:#1F4551;--b:#E8491D"><span class="mono">Petróleo</span></button>
+        <button type="button" role="radio" aria-checked="false" data-variant="rojo" style="--a:#E8491D;--b:#252525"><span class="mono">Rojo</span></button>
+        <button type="button" role="radio" aria-checked="false" data-variant="negro" style="--a:#252525;--b:#E8491D"><span class="mono">Negro</span></button>
+        <button type="button" role="radio" aria-checked="false" data-variant="claro" style="--a:#F8F7F3;--b:#1F4551"><span class="mono">Claro</span></button>
+      </div>
+
+      <a class="btn btn--red" href="https://ig.me/m/somoschteam" target="_blank" rel="noopener">Lo quiero para mi club</a>
+    </form>
+
+    <div class="studio__preview">
+      <div class="post" id="post" data-variant="petroleo" data-type="matchday" data-sport="futbol">
+        <svg class="post__field" viewBox="0 0 400 500" aria-hidden="true"></svg>
+        <div class="post__top mono"><span id="pTop">Fecha 14 · Torneo Apertura</span><span data-logo="monogram"></span></div>
+
+        <div class="post__body post__body--matchday">
+          <p class="post__stack" aria-hidden="true"><span>Matchday</span><span>Matchday</span><span>Matchday</span></p>
+          <div class="post__teams">
+            <b id="pHome">CH Team</b>
+            <i>vs</i>
+            <b id="pAway">Barrio Norte</b>
+          </div>
+          <p class="post__meta mono"><span id="pDate">Sáb 22 Nov</span><span id="pTime">20:30</span></p>
+        </div>
+
+        <div class="post__body post__body--resultado">
+          <p class="post__label">Final</p>
+          <div class="post__score"><b id="pSh">3</b><i>—</i><b id="pSa">1</b></div>
+          <div class="post__teams post__teams--small mono"><span id="pHome2">CH Team</span><span id="pAway2">Barrio Norte</span></div>
+        </div>
+
+        <div class="post__body post__body--fichaje">
+          <p class="post__label">Bienvenida</p>
+          <span class="post__dorsal" id="pDorsal">10</span>
+          <p class="post__player" id="pPlayer">Valentina Ruiz</p>
+          <p class="post__meta mono"><span id="pPos">Enganche</span><span>Temporada 2026</span></p>
+        </div>
+
+        <div class="post__foot mono"><span>@somoschteam</span><span>Marcas para los que compiten en serio</span></div>
+      </div>
+    </div>
+  </div>
+</section>
